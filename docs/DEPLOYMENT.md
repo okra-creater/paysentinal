@@ -26,9 +26,11 @@
 
 | 变量 | 值 |
 | --- | --- |
-| `FQH_AI_BASE_URL` | 模型服务的兼容 API 基地址，到 `/v1` 为止 |
+| `FQH_AI_BASE_URL` | 模型服务文档所列的兼容 API 基地址 |
 | `FQH_AI_MODEL` | 模型服务提供的模型 ID |
 | `FQH_AI_API_KEY` | 该模型服务的 API 密钥，保存在 Render 的环境变量中 |
+
+DeepSeek 官方接口使用基地址 `https://api.deepseek.com` 和模型 `deepseek-flash`。应用使用 JSON 输出并关闭该服务默认的思考模式。[DeepSeek API 说明](https://api-docs.deepseek.com/)
 
 保存后重新部署。打开 `/api/health`，确认 `ai_configured` 为 `true`。此字段表示已经读取模型配置。随后使用一段有别于回放样例的合成聊天验证实时输出，再提交补答确认报告可以更新。在接口上线前可用录制的示例走通同样的交互。
 

@@ -61,11 +61,11 @@ class ModelConfig:
         model = os.environ.get("FQH_AI_MODEL", "").strip()
         if not model:
             return None
-        return cls(
-            model,
-            os.environ.get("FQH_AI_BASE_URL", "http://127.0.0.1:11434/v1").strip().rstrip("/"),
-            os.environ.get("FQH_AI_API_KEY", "").strip(),
-        )
+        base_url = os.environ.get("FQH_AI_BASE_URL", "http://127.0.0.1:11434/v1").strip().rstrip("/")
+        api_key = os.environ.get("FQH_AI_API_KEY", "").strip()
+        if base_url in {"https://api.deepseek.com", "https://api.deepseek.com/v1"} and not api_key:
+            return None
+        return cls(model, base_url, api_key)
 
     def generate(self, prompt: str) -> dict:
         try:
@@ -86,6 +86,9 @@ class ModelConfig:
                 "response_format": {"type": "json_object"},
                 "stream": False,
             }
+            if endpoint.hostname == "api.deepseek.com":
+                # DeepSeek enables thinking by default, which can consume the JSON output budget.
+                body["thinking"] = {"type": "disabled"}
             headers = {"Content-Type": "application/json"}
             if self.api_key:
                 headers["Authorization"] = f"Bearer {self.api_key}"
