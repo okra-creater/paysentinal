@@ -16,9 +16,21 @@
 
 ## Render 免费版
 
-打开 [Render 部署页](https://render.com/deploy?repo=https://github.com/okra-creater/FuqianHecha)，登录后核对只创建一项 Free Web Service，再启动部署。仓库根目录的 `render.yaml` 已配置 Docker 运行时、新加坡区域、端口 `8000` 和健康检查 `/api/health`。部署完成后，使用控制台显示的 HTTPS 地址。
+打开 [Render 部署页](https://render.com/deploy?repo=https://github.com/okra-creater/paysentinal)，登录后核对只创建一项 Free Web Service，再启动部署。仓库根目录的 `render.yaml` 已配置 Docker 运行时、新加坡区域、端口 `8000` 和健康检查 `/api/health`。部署完成后，使用控制台显示的 HTTPS 地址。
 
 公开版支持规则核查与模型实测回放。打开「AI 对照案例」，完成规则核查后选择「回放模型实测」，填入演示回答并更新报告。发布新版时，可在 Render 控制台手动部署最新提交。空闲 15 分钟后免费服务会休眠，首次访问可能要等约 1 分钟。[Render 免费版说明](https://render.com/docs/free)
+
+### 启用和本机相同的实时核查流程
+
+本机演示用本地 Qwen 模型服务。Render 需要一个可由服务器访问的 HTTPS 模型接口，支持兼容 OpenAI 的 Chat Completions 和 JSON 输出。在 Render 的 Environment 页面填写三项变量：
+
+| 变量 | 值 |
+| --- | --- |
+| `FQH_AI_BASE_URL` | 模型服务的兼容 API 基地址，到 `/v1` 为止 |
+| `FQH_AI_MODEL` | 模型服务提供的模型 ID |
+| `FQH_AI_API_KEY` | 该模型服务的 API 密钥，保存在 Render 的环境变量中 |
+
+保存后重新部署。打开 `/api/health`，确认 `ai_configured` 为 `true`。此字段表示已经读取模型配置。随后使用一段有别于回放样例的合成聊天验证实时输出，再提交补答确认报告可以更新。在接口上线前可用录制的示例走通同样的交互。
 
 ## 安全边界
 

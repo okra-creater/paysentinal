@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: fuqianhecha
+    name: paysentinal
     runtime: docker
     plan: free
     region: singapore

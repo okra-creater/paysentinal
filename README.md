@@ -44,7 +44,7 @@ python3 -m fuqianhecha.web
 
 ## Render 在线部署
 
-[部署到 Render 免费版](https://render.com/deploy?repo=https://github.com/okra-creater/FuqianHecha)。公开版可直接使用规则核查和模型实测回放。详细配置见 [部署准备](docs/DEPLOYMENT.md)。
+[部署到 Render 免费版](https://render.com/deploy?repo=https://github.com/okra-creater/paysentinal)。公开版可直接使用规则核查和模型实测回放。详细配置见 [部署准备](docs/DEPLOYMENT.md)。
 
 ## Docker 运行
 

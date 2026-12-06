@@ -368,17 +368,17 @@ function resetAssist(run) {
   assistAnswer.value = "";
   assistReset.hidden = true;
   assistDemo.hidden = run.request.text !== examples.assist || run.request.scenario !== "job";
-  assistStart.hidden = aiConfigured === false;
-  assistStart.disabled = false;
+  assistStart.hidden = false;
+  assistStart.disabled = aiConfigured === false;
   assistDemo.disabled = false;
   assistMessage.textContent = aiConfigured === false
-    ? "点击「AI 对照案例」完成规则核查后，可以回放已记录的模型结果。"
+    ? "本站暂未启用实时 AI。可用「AI 对照案例」回放模型实测。"
     : "实时模式会将这段对话和补充回答交给已配置的模型分析。";
 }
 
 function setAssistPending(run, pending) {
   run.pending = pending;
-  assistStart.disabled = pending;
+  assistStart.disabled = pending || aiConfigured === false;
   assistDemo.disabled = pending;
   assistReset.disabled = pending;
   assistSubmit.disabled = pending;
